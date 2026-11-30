@@ -1,69 +1,22 @@
-import Image from "next/image";
-
-export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
-}
+"use client";
+import {useRef,useState} from 'react';
+import Image from 'next/image';
+import {ArrowUpRight,Menu,X,Plus,Minus} from 'lucide-react';
+import gsap from 'gsap';
+import {useGSAP} from '@gsap/react';
+import {ScrollTrigger} from 'gsap/ScrollTrigger';
+gsap.registerPlugin(useGSAP,ScrollTrigger);
+const links=[['Wellness','/wellness'],['Our approach','/about'],['How it works','/how-it-works'],['FAQ','/faq'],['Patient portal','/portal']];
+const topics=[{title:'Movement & mobility',image:'movement',copy:'Explore everyday movement, mobility habits and ways to stay active.'},{title:'Longevity & wellness',image:'longevity',copy:'Discover the foundations of healthy aging, sleep and preventive care.'},{title:'Metabolic health',image:'texture',copy:'Learn about nutrition, metabolic health and individualized medical evaluation.'}];
+const questions=[['What is ALTURE?','ALTURE is a wellness education brand focused on movement, healthy aging and informed healthcare decisions.'],['How will clinical care work?','Our planned clinical pathway begins with a secure intake and an independent evaluation by a licensed clinician.'],['Is treatment guaranteed?','No. A clinician must determine whether any treatment is appropriate.'],['Can I book a consultation now?','Not yet. Our clinical integration is in development. This website does not collect medical information or process payments.']];
+export default function Home(){const root=useRef<HTMLElement>(null);const [menu,setMenu]=useState(false);const [open,setOpen]=useState<number|null>(0);
+useGSAP(()=>{const mm=gsap.matchMedia();mm.add('(prefers-reduced-motion: no-preference)',()=>{gsap.from('.hero-copy > *',{y:24,opacity:0,stagger:.13,duration:.85,ease:'power3.out'});gsap.utils.toArray<HTMLElement>('.reveal').forEach(el=>gsap.from(el,{y:28,opacity:0,duration:.8,scrollTrigger:{trigger:el,start:'top 90%',once:true}}));});return ()=>mm.revert();},{scope:root});
+return <main ref={root}>
+<header className="nav"><a className="brand" href="#top"><Image src="/alture-logo.svg" alt="" width={42} height={28}/>ALTURE</a><nav aria-label="Main navigation" className={menu?'navlinks shown':'navlinks'}>{links.map(([label,url])=><a key={url} href={url} onClick={()=>setMenu(false)}>{label}</a>)}</nav><a className="navcta" href="/consultation">Discover ALTURE <ArrowUpRight size={15}/></a><button className="menu" aria-label={menu?'Close menu':'Open menu'} aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></header>
+<section id="top" className="hero"><Image src="/images/hero.jpg" alt="Two people walking along a coastal trail" fill priority sizes="100vw" className="cover"/><div className="shade"/><div className="hero-copy"><p className="eyebrow">MOVEMENT / LONGEVITY / FREEDOM</p><h1>Your years,<br/><em>elevated.</em></h1><p>More movement. More experiences. More life.</p><a className="cta light" href="#wellness">Explore wellness <ArrowUpRight size={18}/></a></div><span className="hero-index">01 / THE ART OF LIVING WELL</span></section>
+<div className="strip"><span>Movement</span><span>Healthy aging</span><span>Informed care</span></div>
+<section id="wellness" className="section"><div className="sectionhead reveal"><p className="eyebrow">01 / EXPLORE WELLNESS</p><h2>Make room for<br/>more life.</h2><p>Wellness is not one size fits all. Start with what matters to you.</p></div><div className="cards">{topics.map((t,i)=><article key={t.title} className="topic reveal"><div className="photo"><Image src={`/images/${t.image}.jpg`} alt="" fill sizes="(max-width: 760px) 100vw, 33vw" className="cover"/></div><p className="eyebrow">0{i+1} / WELLNESS</p><h3>{t.title}</h3><p>{t.copy}</p><a href={["/wellness/movement","/wellness/longevity","/wellness/metabolic-health"][i]} className="textlink">Explore more <ArrowUpRight size={16}/></a></article>)}</div></section>
+<section id="approach" className="split"><div className="splitphoto"><Image src="/images/longevity.jpg" alt="Active lifestyle outdoors" fill sizes="(max-width: 760px) 100vw, 50vw" className="cover"/></div><div className="splitcopy reveal"><p className="eyebrow">02 / OUR PHILOSOPHY</p><h2>Life is meant<br/>to be lived.</h2><p>We believe in thoughtful wellness, accessible education and care guided by qualified medical professionals.</p><a className="cta" href="/how-it-works">See how it works <ArrowUpRight size={18}/></a></div></section>
+<section id="process" className="section"><div className="sectionhead reveal"><p className="eyebrow">03 / THE PLANNED CARE EXPERIENCE</p><h2>Personal by design.</h2><p>Clinical services are not available yet.</p></div><div className="steps">{[['Explore','Learn about wellness and your options.'],['Complete an intake','Use the authorized secure clinical platform when available.'],['Meet your clinician','A licensed professional independently evaluates your needs.']].map(([t,d],i)=><article className="reveal" key={t}><span>0{i+1}</span><h3>{t}</h3><p>{d}</p></article>)}</div></section>
+<section id="faq" className="section faq"><div><p className="eyebrow">04 / GOOD TO KNOW</p><h2>Questions,<br/>answered.</h2></div><div>{questions.map(([q,a],i)=><div className="question" key={q}><button aria-expanded={open===i} aria-controls={`answer-${i}`} onClick={()=>setOpen(open===i?null:i)}>{q}{open===i?<Minus size={20}/>:<Plus size={20}/>}</button><p id={`answer-${i}`} hidden={open!==i}>{a}</p></div>)}</div></section>
+<footer><a className="brand" href="#top">ALTURE</a><h2>Your years, elevated.</h2><nav aria-label="Footer navigation">{links.map(([l,u])=><a key={u} href={u}>{l}</a>)}</nav><p>© 2026 ALTURE · Educational information only. Clinical services in development.</p></footer></main>}
