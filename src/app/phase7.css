@@ -1,0 +1,33 @@
+/* Phase 7: additive visual refinements */
+html { scroll-padding-top: 120px; }
+body { font-family: var(--font-geist-sans), Arial, sans-serif; }
+.nav .brand img, .p2nav .p2brand img { height:auto; }
+.nav, .p2 .p2nav { gap: 18px; }
+.hero-copy { max-width: min(800px,100%); }
+.hero h1 { font-size:clamp(48px,9vw,140px); }
+.p2 .p2section { overflow-wrap: anywhere; }
+.p2 .p4workspace, .p2 .p6account-body { min-width:0; }
+.p2 pre { max-width:100%; overflow-x:auto; }
+.p2 .p4tiles button, .p2 .p4sidebar button { min-height:48px; }
+.p2 .p2footer nav, footer nav { flex-wrap:wrap; }
+@media (min-width:761px) and (max-width:1050px) {
+ .nav .navcta { display:none; }
+ .nav .menu { display:flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; }
+ .nav .navlinks { display:none; position:absolute; top:100%; left:0; right:0; background:var(--cream); padding:24px 5%; flex-direction:column; }
+ .nav .navlinks.shown { display:flex; }
+ .nav .p3home-mobile { display:block; }
+}
+@media(max-width:760px) {
+ .hero { padding-bottom:76px; }
+ .hero h1 { font-size:clamp(44px,11vw,72px); }
+ .nav .navlinks, .p2 .p2nav .p3links { overscroll-behavior:contain; max-height:65svh; overflow:auto; }
+ .p2 .p6account-art { min-height:280px; }
+ .p2 .p4workspace { padding:clamp(16px,5vw,28px); }
+ .p2 .p4sidebar button { overflow-wrap:anywhere; }
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+ .topic .photo img { transition:transform .75s cubic-bezier(.2,.7,.2,1); }
+ .p2 .p4tiles button { transition:background .25s,transform .25s,border-color .25s; }
+ .p2 .p4tiles button:hover { border-color:#958a7d; }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
