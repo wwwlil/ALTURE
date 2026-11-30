@@ -1,0 +1,5 @@
+'use client';
+import {useState} from 'react';
+import Link from 'next/link';
+const modes=['Sign in','Create account','Recover access'] as const;
+export default function Page(){const [mode,setMode]=useState<(typeof modes)[number]>('Sign in');return <section className="p2section p6account"><div className="p6account-art"><p className="p2tag">Your care space</p><h2>More life.<br/><em>More possibility.</em></h2></div><div className="p6account-body"><p className="p2tag">Patient account / Preview</p><h1>{mode}</h1><div className="p6tabs" aria-label="Account preview modes">{modes.map(m=><button key={m} aria-pressed={m===mode} onClick={()=>setMode(m)}>{m}</button>)}</div><p className="p2notice">Demonstration only. Authentication is not connected. No credentials are collected.</p><p>{mode==='Sign in'?'Future access to your private care space.':mode==='Create account'?'Future registration through a verified identity provider.':'Future recovery through the authorized identity provider.'}</p><button className="p2button" disabled>Continue — unavailable</button><Link href="/portal">Explore sample dashboard ↗</Link><Link href="/privacy">Privacy notice ↗</Link></div></section>}
