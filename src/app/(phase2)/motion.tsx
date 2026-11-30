@@ -1,0 +1,3 @@
+"use client";
+import {useEffect} from 'react';import {usePathname} from 'next/navigation';
+export default function Motion(){const path=usePathname();useEffect(()=>{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;const nodes=document.querySelectorAll<HTMLElement>('.p2hero .p2intro,.p2section .p2card,.p2section > h2');const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){(e.target as HTMLElement).animate([{transform:'translateY(12px)',opacity:.75},{transform:'translateY(0)',opacity:1}],{duration:480,easing:'cubic-bezier(.2,.7,.2,1)'});observer.unobserve(e.target)}}),{threshold:.12});nodes.forEach(n=>observer.observe(n));return ()=>observer.disconnect()},[path]);return null}

@@ -1,0 +1,1 @@
+.p3home-mobile{display:none}.p3home-skip{position:fixed;top:8px;left:8px;z-index:100;background:white;color:#3d3935;padding:12px;transform:translateY(-200%)}.p3home-skip:focus{transform:none}@media(max-width:760px){.p3home-mobile{display:block}.navlinks a{min-height:44px;display:flex;align-items:center}.menu{min-width:44px;min-height:44px}}
