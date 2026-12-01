@@ -39,12 +39,15 @@ export default function SiteFooter() {
           ALTURE
         </Link>
         <p className="site-footer-tagline">Your years, elevated.</p>
-        <div className="site-footer-links">
-          <nav className="site-footer-policies" aria-label="Footer policies">
-            {policies.map(({ label, href }) => (
-              <Link key={href} href={href}>{label}</Link>
-            ))}
-          </nav>
+        <nav className="site-footer-policies" aria-label="Footer policies">
+          {policies.map(({ label, href }) => (
+            <Link key={href} href={href}>{label}</Link>
+          ))}
+        </nav>
+        <div className="site-footer-bottom">
+          <p className="site-footer-notice">
+            © 2026 ALTURE. All rights reserved. · ALTURE provides information about weight management. Licensed clinicians make treatment decisions. For a medical emergency, call your local emergency number.
+          </p>
           {instagram && (
             <a className="site-footer-instagram" href={instagram.href} aria-label={`Instagram @${instagram.handle}`}>
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">

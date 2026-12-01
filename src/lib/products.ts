@@ -32,7 +32,7 @@ export const products: readonly Product[] = [
     form: "Injection under the skin",
     image: "/images/products/semaglutide-injection.webp",
     imageAlt: "Tall ivory carton with a subtle embossed mountain design",
-    description: "Semaglutide given as an injection under the skin.",
+    description: "Compare two injectable semaglutide medicines with different approved uses.",
     approvedOptions: [
       {
         name: "Wegovy® injection",
@@ -63,7 +63,7 @@ export const products: readonly Product[] = [
     form: "Tablet taken by mouth",
     image: "/images/products/semaglutide-tablets.webp",
     imageAlt: "Short amber tablet bottle with an ivory label and a brushed champagne cap",
-    description: "Semaglutide taken by mouth as a tablet.",
+    description: "Learn about an oral form of semaglutide and its approved uses.",
     approvedOptions: [
       {
         name: "Wegovy® tablets",
@@ -83,7 +83,7 @@ export const products: readonly Product[] = [
     form: "Injection under the skin",
     image: "/images/products/tirzepatide.webp",
     imageAlt: "Slim amber vial with a narrow neck and a crimped metal cap",
-    description: "An injection under the skin with a different active ingredient from semaglutide.",
+    description: "Explore an injection with a different active ingredient from semaglutide.",
     approvedOptions: [
       {
         name: "Zepbound® injection",

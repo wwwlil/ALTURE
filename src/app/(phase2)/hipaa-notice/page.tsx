@@ -15,8 +15,8 @@ export default function Page() {
           A treating entity’s notice explains its health information practices, your privacy rights, and whom to contact with questions.
         </p>
         <p>
-          <a className="textlink" href="https://www.hhs.gov/hipaa/for-individuals/notice-privacy-practices/index.html">
-            Read the U.S. Department of Health and Human Services overview
+          <a className="textlink" href="https://healthit.gov/privacy-security/hipaa-basics/hipaa-consumers/">
+            Read the federal consumer guide to HIPAA notices
           </a>
         </p>
       </section>

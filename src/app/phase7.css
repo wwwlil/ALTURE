@@ -65,11 +65,22 @@ body > .p2 { min-height: 0; }
   line-height: 1.15;
 }
 
-.site-footer-links {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
+.site-footer-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px 28px;
+  margin-top: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--sand);
+}
+
+.site-footer-notice {
+  max-width: 88ch;
+  margin: 0;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.55;
 }
 
 .site-footer .site-footer-policies {
@@ -96,7 +107,7 @@ body > .p2 { min-height: 0; }
 }
 
 .site-footer-instagram {
-  margin-inline-start: auto;
+  justify-self: end;
 }
 
 .site-footer-instagram:hover {
@@ -114,10 +125,8 @@ body > .p2 { min-height: 0; }
     padding: 28px 6% 16px;
   }
 
-  .site-footer-links {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 8px;
+  .site-footer-bottom {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .site-footer .site-footer-policies {
@@ -129,7 +138,7 @@ body > .p2 { min-height: 0; }
   }
 
   .site-footer-instagram {
-    margin-inline-start: 0;
+    justify-self: start;
   }
 }
 
