@@ -42,7 +42,7 @@ export default async function ProductPage({ params }: Props) {
           <h1>{product.name}</h1>
           <p className="product-detail-intro">{product.description}</p>
           <p className="product-detail-status">
-            <strong>ALTURE enrollment is closed.</strong> The medications below are listed for education.
+            The medications below are listed for education. See the care guide for current enrollment information.
           </p>
         </div>
         <figure>
