@@ -6,3 +6,7 @@ No MyOrbitHealth endpoints or credentials were provided. No API requests, authen
 
 ## Verify
 Run npm run dev; visit /, /wellness, /wellness/movement, /wellness/longevity, /wellness/metabolic-health, /about, /how-it-works, /consultation, /portal, /faq. Test keyboard navigation, mobile widths, demo back/continue/reset and portal preview. Run npm run build before deployment.
+
+## Footer Instagram profile
+
+Set `ALTURE_INSTAGRAM_URL` in the project-root `.env.local` to the verified ALTURE Instagram profile URL. Restart `npm run dev` to preview it, or set the variable before building for deployment. The footer derives the handle from the profile URL. Leave it unset to hide Instagram.

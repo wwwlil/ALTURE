@@ -1,3 +1,30 @@
-import type { Metadata } from 'next';
-export const metadata: Metadata = {title: 'Terms of use | ALTURE', robots: {index:false,follow:false}};
-export default function Page(){return <article className="p2section p6legal"><p className="p2tag">ALTURE / Transparency</p><h1>Terms of use</h1><p className="p2notice">Draft for professional review. Not a final legal or clinical notice.</p><section><h2>Educational preview</h2><p>This website provides general educational information, not medical advice, diagnosis or treatment.</p></section><section><h2>Clinical independence</h2><p>Any future care requires an independent licensed clinician evaluation. Eligibility and treatment are not guaranteed.</p></section><section><h2>Availability</h2><p>No clinical services, payments or purchases are available in this preview. Final terms require legal review.</p></section></article>}
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = { title: "Terms of use | ALTURE", robots: { index: false, follow: false } };
+
+export default function Page() {
+  return (
+    <article className="p2section p6legal">
+      <h1>Terms of use</h1>
+      <p className="p2notice">
+        Draft for the ALTURE preview. The legal website operator, approved terms, and verified contact for terms questions still need confirmation.
+      </p>
+      <section>
+        <h2>What this website provides</h2>
+        <p>
+          ALTURE provides general education about wellness, products, and the care process.
+          For medical advice, diagnosis, or treatment, talk with a licensed clinician.
+        </p>
+      </section>
+      <section>
+        <h2>Care and purchases</h2>
+        <p>
+          You can browse without an account. This preview does not provide clinical visits or process medication orders or payments.
+          A licensed clinician decides whether a prescription is appropriate after evaluating a patient.
+        </p>
+        <p><Link className="textlink" href="/how-it-works">See how care works</Link></p>
+      </section>
+    </article>
+  );
+}

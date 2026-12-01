@@ -9,7 +9,6 @@ body { font-family: var(--font-geist-sans), Arial, sans-serif; }
 .p2 .p4workspace, .p2 .p6account-body { min-width:0; }
 .p2 pre { max-width:100%; overflow-x:auto; }
 .p2 .p4tiles button, .p2 .p4sidebar button { min-height:48px; }
-.p2 .p2footer nav, footer nav { flex-wrap:wrap; }
 @media (min-width:761px) and (max-width:1050px) {
  .nav .navcta { display:none; }
  .nav .menu { display:flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; }
@@ -31,3 +30,105 @@ body { font-family: var(--font-geist-sans), Arial, sans-serif; }
  .p2 .p4tiles button:hover { border-color:#958a7d; }
 }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+/* Shared footer */
+body > .p2 { min-height: 0; }
+
+.site-footer {
+  margin-block-start: auto;
+  padding: 38px 7% 22px;
+  border-top: 1px solid var(--sand);
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.site-footer-inner {
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.site-footer-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .22em;
+}
+
+.site-footer .site-footer-tagline {
+  margin: 4px 0 14px;
+  font-size: clamp(26px, 3.2vw, 40px);
+  letter-spacing: -.045em;
+  line-height: 1.15;
+}
+
+.site-footer-links {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.site-footer .site-footer-policies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.site-footer-policies a,
+.site-footer-instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  color: inherit;
+  font-size: 14px;
+}
+
+.site-footer-policies a {
+  text-decoration: underline;
+  text-decoration-color: var(--clay);
+  text-underline-offset: .25em;
+}
+
+.site-footer-instagram {
+  margin-inline-start: auto;
+}
+
+.site-footer-instagram:hover {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.site-footer a:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .site-footer {
+    padding: 28px 6% 16px;
+  }
+
+  .site-footer-links {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .site-footer .site-footer-policies {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 360px;
+    gap: 0 16px;
+  }
+
+  .site-footer-instagram {
+    margin-inline-start: 0;
+  }
+}
