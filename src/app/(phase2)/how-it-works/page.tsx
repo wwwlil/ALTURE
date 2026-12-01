@@ -1,0 +1,42 @@
+import Link from "next/link";
+import { compoundedSafety, compoundingNotice } from "@/lib/products";
+import { Cards, CareRoles, Hero, careAccessHref, productShowcaseHref, programFacts } from "../shared";
+
+export default function Page() {
+  return (
+    <>
+      <Hero
+        title="How care works"
+        copy="Start by comparing prescription weight loss options. A licensed clinician reviews your health history and decides whether treatment is appropriate."
+        image="careDesk"
+        action={{ label: "Check enrollment status", href: careAccessHref }}
+      />
+      <div className="p2section p6legal">
+        <Cards items={[
+          { title: "Compare options", copy: "Read about semaglutide, tirzepatide, and how each is taken." },
+          { title: "Complete intake", copy: "When enrollment opens, the clinical platform will ask about your health history." },
+          { title: "Talk with a clinician", copy: "A licensed clinician reviews your information. They decide whether to prescribe." },
+        ]} />
+
+        <section id="prescribing-and-pharmacy">
+          <h2>Who prescribes and who fills my prescription?</h2>
+          <CareRoles />
+
+          <h3>Branded medications</h3>
+          <p>A prescription for a branded medication can go to a retail or mail-order pharmacy that stocks it and is licensed for your state.</p>
+          <h3>Patient-specific compounded medications</h3>
+          <p>{programFacts.compounding} <strong>{compoundingNotice}</strong></p>
+          <p><a className="textlink" href={compoundedSafety.href}>{compoundedSafety.label}</a></p>
+        </section>
+
+        <section id="care-access">
+          <h2>Enrollment, availability, and cost</h2>
+          <p>{programFacts.availability}</p>
+          <p className="p2notice">ALTURE enrollment is closed. You can preview the order process with fictional selections.</p>
+          <Link className="p2button" href="/order-preview">Preview the order process</Link>
+          <Link className="textlink" href={productShowcaseHref}>Explore options</Link>
+        </section>
+      </div>
+    </>
+  );
+}

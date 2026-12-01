@@ -23,16 +23,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <Link className="wm-button" href="/treatments">Explore treatment</Link>
       </header>
       <main id="wm-main" tabIndex={-1}>{children}</main>
-      <footer className="wm-footer">
-        <Link className="wm-brand" href="/">ALTURE</Link>
-        <nav aria-label="Footer navigation">
-          {links.map(([label, url]) => <Link key={url} href={url}>{label}</Link>)}
-          <Link href="/contact">Contact</Link>
-          <Link href="/privacy">Privacy policy</Link>
-          <Link href="/terms">Terms of service</Link>
-        </nav>
-        <p>For education only. This website does not provide medical advice, consultations, prescriptions or medication sales. Discuss treatment decisions with a licensed healthcare provider.</p>
-      </footer>
     </div>
   );
 }

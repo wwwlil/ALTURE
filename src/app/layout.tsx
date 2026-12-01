@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "./phase7.css";
+import "./product-options.css";
+import SiteFooter from "./site-footer";
+import { homeHero, publicPageMetadata } from "./(phase2)/shared";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,12 +17,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ALTURE | Weight Loss, Elevated.",
+  ...publicPageMetadata("Explore prescription weight loss options", homeHero.description),
   robots: { index: false, follow: false },
   icons: { icon: "/alture-icon.svg" },
-  openGraph: { title: "ALTURE | Weight Loss, Elevated.", description: "A more transparent approach to medical weight management.", images: [{url:"/images/alture-hero-vial.jpg"}] },
-  description:
-    "Explore medical weight-management options and learn what to expect from independent clinical care.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -29,7 +29,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <SiteFooter />
+      </body>
     </html>
   );
 }
