@@ -1,9 +1,17 @@
 .p3home-mobile{display:none}.p3home-skip{position:fixed;top:8px;left:8px;z-index:100;background:white;color:#3d3935;padding:12px;transform:translateY(-200%)}.p3home-skip:focus{transform:none}@media(max-width:760px){.p3home-mobile{display:block}.navlinks a{min-height:44px;display:flex;align-items:center}.menu{min-width:44px;min-height:44px}}
-@media(max-width:760px){.hero{min-height:68svh}.hero .cover{object-position:44% center}.hero .shade{background:linear-gradient(0deg,rgba(35,30,25,.82),rgba(35,30,25,.12) 85%)}.hero-copy{max-width:100%}.navlinks.shown{max-height:70vh;overflow:auto}.hero-index{font-size:9px}.strip{flex-wrap:wrap}}.cta,.navcta,.textlink{transition:transform .25s,background .25s}.cta:hover,.navcta:hover{transform:translateY(-2px)}@media(prefers-reduced-motion:reduce){.cta,.navcta,.textlink{transition:none}.cta:hover,.navcta:hover{transform:none}}
+@media(max-width:760px){.hero{min-height:68svh}.hero-copy{max-width:100%}.navlinks.shown{max-height:70vh;overflow:auto}.hero-index{font-size:9px}.strip{flex-wrap:wrap}}.cta,.navcta,.textlink{transition:transform .25s,background .25s}.cta:hover,.navcta:hover{transform:translateY(-2px)}@media(prefers-reduced-motion:reduce){.cta,.navcta,.textlink{transition:none}.cta:hover,.navcta:hover{transform:none}}
 
 .weight-hero {
   min-height: min(72svh, 700px);
+  align-items: center;
   padding-block: clamp(40px, 7svh, 80px);
+}
+
+.weight-hero .cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .weight-hero .hero-copy {
@@ -17,7 +25,7 @@
 }
 
 .weight-hero .hero-copy > p {
-  max-width: 58ch;
+  max-width: 34rem;
   margin: 0 0 22px;
   font-size: clamp(16px, 1.5vw, 20px);
   line-height: 1.5;
@@ -44,8 +52,18 @@
 
 @media (max-width: 760px) {
   .hero.weight-hero {
-    min-height: min(62svh, 550px);
-    padding: 34px 6%;
+    min-height: auto;
+    padding: calc(clamp(190px, 54vw, 330px) + 16px) 6% 34px;
+    background: #302821;
+  }
+
+  .weight-hero .cover {
+    height: clamp(190px, 54vw, 330px);
+    object-position: 68% center;
+  }
+
+  .weight-hero .shade {
+    background: linear-gradient(to top, #302821, #30282100 28%) top / 100% clamp(190px, 54vw, 330px) no-repeat;
   }
 
   .weight-hero h1 {

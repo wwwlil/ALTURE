@@ -22,7 +22,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await getProduct(params);
 
-  return publicPageMetadata(product.name, product.description, product.image);
+  return publicPageMetadata(product.name, product.description, {
+    url: product.image,
+    width: 1200,
+    height: 900,
+    alt: product.imageAlt,
+  });
 }
 
 export default async function ProductPage({ params }: Props) {

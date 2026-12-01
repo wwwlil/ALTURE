@@ -1,3 +1,11 @@
-import type {Metadata} from "next";
-export const metadata:Metadata={title:'Movement & mobility | ALTURE',description:'Learn about everyday movement and mobility.'};
-export default function Layout({children}:{children:React.ReactNode}){return <>{children}</>}
+import { publicPageMetadata, siteImages } from "../../shared";
+
+export const metadata = publicPageMetadata(
+  "Movement & mobility",
+  "Learn about everyday movement and mobility.",
+  siteImages.coastalTrail,
+);
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
+}

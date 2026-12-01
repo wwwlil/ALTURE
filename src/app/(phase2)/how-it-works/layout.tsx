@@ -1,9 +1,9 @@
-import { publicPageMetadata } from "../shared";
+import { publicPageMetadata, siteImages } from "../shared";
 
 export const metadata = publicPageMetadata(
   "How Prescription Weight Loss Care Works",
   "Learn how to check enrollment, what a licensed clinician reviews, and who fills an appropriate prescription.",
-  "/images/texture.jpg",
+  siteImages.careDesk,
 );
 
 export default function Layout({ children }: { children: React.ReactNode }) {

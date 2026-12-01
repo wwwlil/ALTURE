@@ -7,7 +7,7 @@ export default function Page() {
       <Hero
         title="About ALTURE"
         copy="ALTURE helps you explore prescription weight loss options. We explain what the medications are, how they differ, and where a licensed clinician fits in."
-        image="longevity"
+        image="coastalTrail"
         action={{ label: "Explore options", href: productShowcaseHref }}
       />
       <section className="p2section">

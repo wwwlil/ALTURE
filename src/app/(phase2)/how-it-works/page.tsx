@@ -11,7 +11,7 @@ export default function Page() {
       <Hero
         title="How care works"
         copy="Start by comparing prescription weight loss options. A licensed clinician reviews your health history and decides whether treatment is appropriate."
-        image="texture"
+        image="careDesk"
         action={{ label: "Check enrollment status", href: careAccessHref }}
       />
       <div className="p2section p6legal">

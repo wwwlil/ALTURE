@@ -1,3 +1,11 @@
-import type {Metadata} from "next";
-export const metadata:Metadata={title:'Longevity & wellness | ALTURE',description:'Explore healthy aging and wellness education.'};
-export default function Layout({children}:{children:React.ReactNode}){return <>{children}</>}
+import { publicPageMetadata, siteImages } from "../../shared";
+
+export const metadata = publicPageMetadata(
+  "Longevity & wellness",
+  "Explore healthy aging and wellness education.",
+  siteImages.careDesk,
+);
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
+}

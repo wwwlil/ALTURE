@@ -10,7 +10,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import FaqQuestions from "./faq-questions";
 import ProductOptions from "./product-options";
 import Navigation from "./(phase2)/navigation";
-import { careGuideHref, careRolesHref, homeHero, productShowcaseHref } from "./(phase2)/shared";
+import { careGuideHref, careRolesHref, homeHero, productShowcaseHref, siteImages } from "./(phase2)/shared";
 import "./phase3-home.css";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -41,7 +41,15 @@ export default function Home() {
       <Navigation home />
       <main ref={root}>
         <section id="top" className="hero weight-hero" tabIndex={-1}>
-          <Image src="/images/hero.jpg" alt="" fill priority sizes="100vw" className="cover" />
+          <Image
+            src={siteImages.trailGear.url}
+            width={siteImages.trailGear.width}
+            height={siteImages.trailGear.height}
+            alt=""
+            preload
+            sizes="100vw"
+            className="cover"
+          />
           <div className="shade" />
           <div className="hero-copy">
             <h1>{homeHero.headline}</h1>
