@@ -1,4 +1,4 @@
-import { Faq, Hero, Journey, Providers, Transparency, TreatmentCards } from './weight-management/sections';
+import { Faq, Hero, Journey, Transparency, TreatmentCards } from './weight-management/sections';
 import { Shell } from './weight-management/shell';
 
 export default function Home() {
@@ -7,7 +7,6 @@ export default function Home() {
       <Hero />
       <TreatmentCards />
       <Journey />
-      <Providers />
       <Transparency />
       <Faq />
     </Shell>

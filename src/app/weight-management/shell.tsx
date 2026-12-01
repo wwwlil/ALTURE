@@ -5,7 +5,6 @@ import './styles.css';
 const links = [
   ['Treatments', '/treatments'],
   ['How it works', '/how-it-works'],
-  ['Our providers', '/providers'],
   ['Transparency', '/transparency'],
   ['FAQ', '/faq'],
 ];

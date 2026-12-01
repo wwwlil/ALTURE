@@ -85,3 +85,10 @@
 @media (min-width: 741px) and (max-width: 1050px) {
   .wm-treatment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.wm-safety {
+  padding-top: 1rem;
+  border-top: 1px solid var(--wm-stone);
+  font-size: .9375rem;
+}
+.wm .wm-safety h2 { font-size: 1.25rem; letter-spacing: 0; }
