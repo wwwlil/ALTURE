@@ -17,7 +17,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  ...publicPageMetadata("Explore prescription weight loss options", homeHero.description),
+  ...publicPageMetadata("Explore prescription weight loss options", homeHero.description, {
+    url: "https://www.getalture.com/images/alture-social-preview.png",
+    width: 1200,
+    height: 630,
+    alt: "Alture",
+  }),
   robots: { index: false, follow: false },
   icons: { icon: "/alture-icon.svg" },
 };
