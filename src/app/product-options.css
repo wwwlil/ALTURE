@@ -199,3 +199,42 @@
 .product-medication-compounded {
   background: #f0ebe4;
 }
+
+.product-options h2 {
+  margin-bottom: 10px;
+}
+
+.product-options-disclosure {
+  margin: 0 0 24px;
+  color: var(--ink);
+}
+
+.product-medication-indications {
+  margin: 0;
+  padding-inline-start: 1.3em;
+  list-style: disc;
+  line-height: 1.6;
+}
+
+.product-medication-indications li + li {
+  margin-top: 8px;
+}
+
+.product-medication-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+.care-role-list {
+  margin: 16px 0;
+}
+
+.care-role-list dt {
+  font-weight: 600;
+}
+
+.care-role-list dd {
+  margin: 4px 0 14px;
+  line-height: 1.6;
+}

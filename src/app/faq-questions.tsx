@@ -1,6 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
-import { careAccessHref, careGuideHref, careRolesHref, productShowcaseHref } from "./(phase2)/shared";
+import { compoundingNotice } from "@/lib/products";
+import { careAccessHref, careGuideHref, careRolesHref, productShowcaseHref, programFacts } from "./(phase2)/shared";
 
 type Question = {
   id: string;
@@ -14,7 +15,7 @@ const questions: readonly Question[] = [
   {
     id: "care-team",
     question: "What does ALTURE do, and who provides my care?",
-    answer: "ALTURE explains prescription weight loss options. A licensed clinician evaluates you and decides whether to prescribe.",
+    answer: `${programFacts.roles.storefront} ${programFacts.roles.clinician} ${programFacts.roles.pharmacy}`,
     link: { label: "See who provides care", href: careRolesHref },
     featured: true,
   },
@@ -28,13 +29,13 @@ const questions: readonly Question[] = [
   {
     id: "wegovy-and-ozempic",
     question: "Where do Wegovy® and Ozempic® fit into these options?",
-    answer: "Wegovy® is a brand of semaglutide with FDA-approved injection and tablet forms, both with an indication for long-term weight management in eligible patients. Ozempic® injection also contains semaglutide and is FDA-approved to help improve blood sugar in adults with type 2 diabetes.",
+    answer: "Wegovy® is a brand of semaglutide with FDA-approved injection and tablet forms, both with an indication for long-term weight management in eligible patients. Ozempic® injection also contains semaglutide, and its FDA-approved uses cover specific needs in adults with type 2 diabetes.",
     link: { label: "Read about Wegovy and Ozempic injections", href: "/products/semaglutide-injection" },
   },
   {
     id: "compounded-medications",
     question: "What does “compounded” mean, and who prepares the medication?",
-    answer: "A compounding pharmacy can prepare a patient-specific medication when an FDA-approved drug cannot meet that patient’s medical needs. Compounded drugs are not FDA-approved. FDA does not review them for safety, effectiveness, or quality before marketing.",
+    answer: `${programFacts.compounding} ${compoundingNotice}`,
     link: { label: "Read how prescriptions are filled", href: careRolesHref },
   },
   {
@@ -47,7 +48,7 @@ const questions: readonly Question[] = [
   {
     id: "availability-and-cost",
     question: "Is care available in my state, and what will it cost?",
-    answer: "Check the care guide for current enrollment status. ALTURE’s service areas and patient prices are still awaiting confirmation.",
+    answer: `Check the care guide for current enrollment status. ${programFacts.availability}`,
     link: { label: "Check current enrollment status", href: careAccessHref },
     featured: true,
   },

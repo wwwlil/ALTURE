@@ -7,6 +7,31 @@ export const careGuideHref = "/how-it-works";
 export const careAccessHref = `${careGuideHref}#care-access`;
 export const careRolesHref = `${careGuideHref}#prescribing-and-pharmacy`;
 
+export const programFacts = {
+  education: "These are educational examples. ALTURE has not confirmed them as program offerings.",
+  availability: "ALTURE has not confirmed service areas, patient pricing, or what a price would include.",
+  compounding: "When legally permitted, a licensed compounding pharmacy can prepare a medication prescribed for an individual whose medical needs cannot be met by an FDA-approved drug.",
+  roles: {
+    storefront: "ALTURE provides the storefront and explains the program and medication options.",
+    technology: "MyOrbit Health provides technology for the planned care pathway, including sending signed prescriptions electronically and routing them to pharmacies.",
+    clinician: "A licensed clinician evaluates you and decides whether to prescribe.",
+    pharmacy: "A pharmacy licensed to serve your state reviews the prescription and dispenses it if appropriate.",
+  },
+} as const;
+
+export function CareRoles() {
+  const { storefront, technology, clinician, pharmacy } = programFacts.roles;
+
+  return (
+    <dl className="care-role-list">
+      <dt>ALTURE storefront</dt><dd>{storefront}</dd>
+      <dt>MyOrbit Health technology</dt><dd>{technology}</dd>
+      <dt>Treating clinician</dt><dd>{clinician}</dd>
+      <dt>Dispensing pharmacy</dt><dd>{pharmacy}</dd>
+    </dl>
+  );
+}
+
 export const homeHero = {
   headline: "Explore prescription weight loss options.",
   description: "Learn about semaglutide and tirzepatide, compare medication forms, and see how a clinician decides whether treatment is right for you.",

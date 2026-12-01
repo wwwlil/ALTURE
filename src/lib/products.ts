@@ -1,7 +1,13 @@
-type MedicationOption = {
+type SafetyLink = {
+  label: string;
+  href: `https://${string}`;
+};
+
+type ApprovedOption = {
   name: string;
-  description: string;
-  safety: { label: string; href: `https://${string}` };
+  indications: readonly string[];
+  safety: SafetyLink;
+  prescribingInfo: `https://${string}`;
 };
 
 type Product = {
@@ -11,15 +17,13 @@ type Product = {
   image: `/images/products/${string}.webp`;
   imageAlt: string;
   description: string;
-  approvedOptions: readonly MedicationOption[];
-  compoundedOption: MedicationOption;
+  approvedOptions: readonly ApprovedOption[];
+  compoundedOptionName: string;
 };
 
-const wegovyGuide = "https://www.novo-pi.com/wegovy.pdf#page=19";
-const compoundedSafety = {
-  label: "FDA safety information on compounded GLP-1 drugs",
-  href: "https://www.fda.gov/drugs/drug-alerts-and-statements/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss",
-} as const;
+const wegovyPrescribingInfo = "https://www.novo-pi.com/wegovy.pdf";
+const wegovyGuide = `${wegovyPrescribingInfo}#page=19`;
+const ozempicPrescribingInfo = "https://www.novo-pi.com/ozempic.pdf";
 
 export const products: readonly Product[] = [
   {
@@ -32,20 +36,26 @@ export const products: readonly Product[] = [
     approvedOptions: [
       {
         name: "Wegovy® injection",
-        description: "One FDA-approved use of Wegovy injection is long-term weight management with diet and physical activity in adults and adolescents 12 and older with obesity, and in adults with overweight and a weight-related health condition.",
+        indications: [
+          "Long-term weight management with a lower-calorie diet and more physical activity. This use is approved for adults and children age 12 and up with obesity, and adults with overweight and at least one weight-related condition.",
+          "Reducing the risk of major cardiovascular events, including heart attack and stroke, in adults with established cardiovascular disease and obesity or overweight. This use is also alongside a lower-calorie diet and more physical activity.",
+          "Treating metabolic dysfunction-associated steatohepatitis (MASH) without cirrhosis in adults with moderate to advanced liver scarring (F2–F3). FDA granted accelerated approval for this use, and continued approval may depend on confirmation of clinical benefit.",
+        ],
         safety: { label: "Wegovy injection Medication Guide (PDF)", href: wegovyGuide },
+        prescribingInfo: wegovyPrescribingInfo,
       },
       {
         name: "Ozempic® injection",
-        description: "Ozempic injection is FDA-approved to improve blood sugar in adults with type 2 diabetes alongside diet and exercise. It also has specific heart and kidney indications for adults with type 2 diabetes and certain related conditions.",
-        safety: { label: "Ozempic injection Medication Guide (PDF)", href: "https://www.novo-pi.com/ozempic.pdf#page=11" },
+        indications: [
+          "Improving blood sugar in adults with type 2 diabetes alongside diet and exercise.",
+          "Reducing the risk of major cardiovascular events, including heart attack and stroke, in adults with type 2 diabetes and established cardiovascular disease.",
+          "Reducing the risk of sustained loss of kidney function, kidney failure, and death from cardiovascular causes in adults with type 2 diabetes and chronic kidney disease.",
+        ],
+        safety: { label: "Ozempic injection Medication Guide (PDF)", href: `${ozempicPrescribingInfo}#page=11` },
+        prescribingInfo: ozempicPrescribingInfo,
       },
     ],
-    compoundedOption: {
-      name: "Compounded semaglutide injection",
-      description: "A prescriber may consider a compounded injection if an FDA-approved drug cannot meet a patient's medical needs.",
-      safety: compoundedSafety,
-    },
+    compoundedOptionName: "Compounded semaglutide injection",
   },
   {
     slug: "semaglutide-tablets",
@@ -57,15 +67,15 @@ export const products: readonly Product[] = [
     approvedOptions: [
       {
         name: "Wegovy® tablets",
-        description: "Wegovy tablets are FDA-approved for long-term weight management in adults with obesity or with overweight and a weight-related health condition. They are also approved to lower the risk of major cardiovascular events in adults with established cardiovascular disease and obesity or overweight. Both uses are alongside diet and physical activity.",
+        indications: [
+          "Long-term weight management with a lower-calorie diet and more physical activity in adults with obesity or adults with overweight and at least one weight-related condition.",
+          "Reducing the risk of major cardiovascular events, including heart attack and stroke, in adults with established cardiovascular disease and obesity or overweight. This use is also alongside a lower-calorie diet and more physical activity.",
+        ],
         safety: { label: "Wegovy tablets Medication Guide (PDF)", href: wegovyGuide },
+        prescribingInfo: wegovyPrescribingInfo,
       },
     ],
-    compoundedOption: {
-      name: "Compounded oral semaglutide",
-      description: "If an FDA-approved drug cannot meet a patient's medical needs, the prescriber and dispensing pharmacist can discuss whether an appropriate compounded oral formulation exists for that patient.",
-      safety: compoundedSafety,
-    },
+    compoundedOptionName: "Compounded oral semaglutide",
   },
   {
     slug: "tirzepatide",
@@ -77,15 +87,15 @@ export const products: readonly Product[] = [
     approvedOptions: [
       {
         name: "Zepbound® injection",
-        description: "Zepbound is FDA-approved for long-term weight management in adults with obesity or with overweight and a weight-related health condition, and for moderate to severe obstructive sleep apnea in adults with obesity. Both uses are alongside diet and physical activity. The U.S. label lists single-dose pens, single-dose vials, multi-dose vials, and a single-patient-use KwikPen.",
+        indications: [
+          "Long-term weight management with a lower-calorie diet and more physical activity in adults with obesity or adults with overweight and at least one weight-related condition.",
+          "Treating moderate to severe obstructive sleep apnea in adults with obesity, alongside a lower-calorie diet and more physical activity.",
+        ],
         safety: { label: "Zepbound Medication Guide (PDF)", href: "https://pi.lilly.com/us/zepbound-us-mg.pdf" },
+        prescribingInfo: "https://pi.lilly.com/us/zepbound-uspi.pdf",
       },
     ],
-    compoundedOption: {
-      name: "Compounded tirzepatide injection",
-      description: "A prescriber may consider a compounded injection if an FDA-approved drug cannot meet a patient's medical needs.",
-      safety: compoundedSafety,
-    },
+    compoundedOptionName: "Compounded tirzepatide injection",
   },
 ];
 
@@ -93,3 +103,8 @@ export const packagingCaption = "Illustrative packaging. Dispensed products and 
 
 export const compoundingNotice =
   "Compounded drugs are not FDA-approved. FDA does not review them for safety, effectiveness, or quality before marketing.";
+
+export const compoundedSafety: SafetyLink = {
+  label: "FDA safety information on compounded GLP-1 drugs",
+  href: "https://www.fda.gov/drugs/drug-alerts-and-statements/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss",
+};

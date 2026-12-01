@@ -2,11 +2,13 @@ import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { packagingCaption, products } from "@/lib/products";
+import { programFacts } from "./(phase2)/shared";
 
 export default function ProductOptions() {
   return (
     <section id="options" className="product-options" aria-labelledby="options-title">
       <h2 id="options-title">Weight management options</h2>
+      <p className="product-options-disclosure">{programFacts.education}</p>
       <ul className="product-options-grid" role="list">
         {products.map((product) => (
           <li key={product.slug}>

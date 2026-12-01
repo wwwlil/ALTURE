@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { integrationStatus } from "@/lib/myorbithealth";
-import { Cards, Hero, careAccessHref, productShowcaseHref } from "../shared";
+import { compoundedSafety, compoundingNotice } from "@/lib/products";
+import { Cards, CareRoles, Hero, careAccessHref, productShowcaseHref, programFacts } from "../shared";
 
 export default function Page() {
   const integration = integrationStatus();
@@ -22,26 +23,19 @@ export default function Page() {
 
         <section id="prescribing-and-pharmacy">
           <h2>Who prescribes and who fills my prescription?</h2>
-          <dl>
-            <dt><strong>ALTURE</strong></dt>
-            <dd>Explains the program and prescription weight loss options.</dd>
-            <dt><strong>MyOrbit Health</strong></dt>
-            <dd>Provides the technology that connects the care team and pharmacy and sends prescriptions electronically.</dd>
-            <dt><strong>Licensed clinician</strong></dt>
-            <dd>Evaluates you and decides whether a prescription is appropriate.</dd>
-            <dt><strong>Dispensing pharmacy</strong></dt>
-            <dd>A pharmacy licensed for your state reviews the prescription and fills it if appropriate.</dd>
-          </dl>
+          <CareRoles />
 
           <h3>Branded medications</h3>
           <p>A prescription for a branded medication can go to a retail or mail-order pharmacy that stocks it and is licensed for your state.</p>
           <h3>Patient-specific compounded medications</h3>
-          <p>If an FDA-approved drug cannot meet your medical needs, a clinician may decide a compounded prescription is appropriate. A compounding pharmacy licensed for your state reviews that prescription and prepares the medication for you if it can fill it.</p>
+          <p>{programFacts.compounding} <strong>{compoundingNotice}</strong></p>
+          <p><a className="textlink" href={compoundedSafety.href}>{compoundedSafety.label}</a></p>
           <p><a className="textlink" href="https://myorbithealth.com/pharmacy">Learn how MyOrbit Health connects clinicians and pharmacies</a></p>
         </section>
 
         <section id="care-access">
-          <h2>Access to care</h2>
+          <h2>Enrollment, availability, and cost</h2>
+          <p>{programFacts.availability}</p>
           {integration.connected ? (
             <>
               <p>Intake opens on the clinical platform. A licensed clinician makes the prescribing decision.</p>

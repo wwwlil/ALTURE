@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { compoundingNotice, packagingCaption, products } from "@/lib/products";
-import { careGuideHref, productShowcaseHref, publicPageMetadata } from "../../shared";
+import { compoundedSafety, compoundingNotice, packagingCaption, products } from "@/lib/products";
+import { integrationStatus } from "@/lib/myorbithealth";
+import { CareRoles, careAccessHref, careGuideHref, productShowcaseHref, programFacts, publicPageMetadata } from "../../shared";
 
 type Props = PageProps<"/products/[slug]">;
 
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductPage({ params }: Props) {
   const product = await getProduct(params);
-  const { compoundedOption } = product;
+  const integration = integrationStatus();
 
   return (
     <article className="product-detail">
@@ -39,9 +40,7 @@ export default async function ProductPage({ params }: Props) {
           <p className="product-detail-form">{product.form}</p>
           <h1>{product.name}</h1>
           <p className="product-detail-intro">{product.description}</p>
-          <p className="product-detail-status">
-            Read about the uses and safety information for each option below. Check the care guide for enrollment status.
-          </p>
+          <p className="product-detail-status">{programFacts.education}</p>
         </div>
         <figure>
           <Image
@@ -57,44 +56,57 @@ export default async function ProductPage({ params }: Props) {
       </header>
 
       <div className="product-detail-answers">
+        <section aria-labelledby="medication-access">
+          <h2 id="medication-access">Availability and cost</h2>
+          <p>
+            {integration.connected ? "See the care guide for current enrollment information." : "ALTURE enrollment is closed."}
+            {" "}{programFacts.availability}
+          </p>
+          <Link className="textlink" href={careAccessHref}>Check enrollment status</Link>
+        </section>
+
         <section aria-labelledby="medication-options">
-          <h2 id="medication-options">What are the options?</h2>
+          <h2 id="medication-options">FDA-approved medication examples</h2>
           <ul className="product-medication-list" role="list">
             {product.approvedOptions.map((option) => (
               <li className="product-medication-option" key={option.name}>
                 <h3>{option.name}</h3>
-                <p>{option.description}</p>
-                <a href={option.safety.href}>{option.safety.label}</a>
+                <ul className="product-medication-indications">
+                  {option.indications.map((indication) => <li key={indication}>{indication}</li>)}
+                </ul>
+                <div className="product-medication-links">
+                  <a href={option.safety.href}>{option.safety.label}</a>
+                  <a href={option.prescribingInfo} aria-label={`Full prescribing information for ${option.name} (PDF)`}>Full prescribing information (PDF)</a>
+                </div>
               </li>
             ))}
-            <li className="product-medication-option product-medication-compounded">
-              <h3>{compoundedOption.name}</h3>
-              <p>{compoundedOption.description}</p>
-              <p>{compoundingNotice}</p>
-              <a href={compoundedOption.safety.href}>{compoundedOption.safety.label}</a>
-            </li>
           </ul>
         </section>
 
+        <section aria-labelledby="compounded-example">
+          <h2 id="compounded-example">Compounded medication example</h2>
+          <div className="product-medication-option product-medication-compounded">
+            <h3>{product.compoundedOptionName}</h3>
+            <p><strong>{compoundingNotice}</strong></p>
+            <p>{programFacts.compounding}</p>
+            <a href={compoundedSafety.href}>{compoundedSafety.label}</a>
+          </div>
+        </section>
+
         <section aria-labelledby="medication-decision">
-          <h2 id="medication-decision">Who decides whether it’s appropriate for me?</h2>
-          <p>
-            A licensed prescriber reviews your health history, current medications, and treatment
-            goals with you and decides whether to prescribe a medication.
-          </p>
+          <h2 id="medication-decision">Who evaluates, prescribes, and fills?</h2>
+          <CareRoles />
+          <Link className="textlink" href={careGuideHref}>See how care works</Link>
         </section>
 
         <section aria-labelledby="medication-safety">
-          <h2 id="medication-safety">Where can I read the safety information?</h2>
+          <h2 id="medication-safety">Where can I read safety information?</h2>
           <p>
-            The Medication Guide linked with each FDA-approved option explains its warnings and
-            possible side effects. The FDA link beside the compounded entry explains the risks
-            of compounded GLP-1 drugs. Ask the prescriber or dispensing pharmacist which safety
-            information applies to the exact product you receive.
+            The Medication Guide next to each branded example contains its warnings and possible side effects.
+            The FDA link beside the compounded example explains risks of compounded GLP-1 drugs.
+            Ask your prescriber or dispensing pharmacist about the exact medication you receive.
           </p>
         </section>
-
-        <Link className="p2button" href={careGuideHref}>See how care works</Link>
       </div>
     </article>
   );
