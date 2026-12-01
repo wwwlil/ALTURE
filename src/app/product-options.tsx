@@ -7,7 +7,12 @@ import { programFacts } from "./(phase2)/shared";
 export default function ProductOptions() {
   return (
     <section id="options" className="product-options" aria-labelledby="options-title">
-      <h2 id="options-title">Weight management options</h2>
+      <header className="mb-5">
+        <h2 id="options-title">Medical weight loss</h2>
+        <p className="max-w-3xl text-lg leading-relaxed">
+          When the changes you’ve made haven’t brought the progress you hoped for, it’s reasonable to ask what else could help. Explore GLP-1 options and the questions to discuss with your clinician.
+        </p>
+      </header>
       <p className="product-options-disclosure">{programFacts.education}</p>
       <ul className="product-options-grid" role="list">
         {products.map((product) => (
@@ -15,8 +20,8 @@ export default function ProductOptions() {
             <Link
               className="product-option-card"
               href={`/products/${product.slug}`}
-              aria-labelledby={`${product.slug}-title ${product.slug}-details`}
-              aria-describedby={`${product.slug}-description`}
+              aria-labelledby={`${product.slug}-details`}
+              aria-describedby={`${product.slug}-form ${product.slug}-description`}
             >
               <Image
                 className="product-packaging-image"
@@ -27,10 +32,13 @@ export default function ProductOptions() {
                 sizes="(max-width: 760px) 88vw, (max-width: 1400px) 28vw, 400px"
               />
               <div className="product-option-card-text">
-                <h3 id={`${product.slug}-title`}>{product.name}</h3>
-                <p id={`${product.slug}-description`}>{product.description}</p>
+                <div>
+                  <h3>{product.name}</h3>
+                  <span id={`${product.slug}-form`} className="mt-1 block text-sm font-medium">{product.form}</span>
+                </div>
+                <p id={`${product.slug}-description`}>{product.comparisonDescription}</p>
                 <span id={`${product.slug}-details`} className="product-option-action">
-                  View details <ArrowUpRight size={16} aria-hidden="true" />
+                  Explore {product.name.toLowerCase()} <ArrowUpRight size={16} aria-hidden="true" />
                 </span>
               </div>
             </Link>

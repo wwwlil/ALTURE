@@ -14,6 +14,7 @@ type Product = {
   slug: string;
   name: string;
   form: string;
+  comparisonDescription: string;
   image: `/images/products/${string}.webp`;
   imageAlt: string;
   description: string;
@@ -30,6 +31,7 @@ export const products: readonly Product[] = [
     slug: "semaglutide-injection",
     name: "Semaglutide injection",
     form: "Injection under the skin",
+    comparisonDescription: "The FDA-approved uses of semaglutide injections depend on the specific medication.",
     image: "/images/products/semaglutide-injection.webp",
     imageAlt: "Tall ivory carton with a subtle embossed mountain design",
     description: "Compare two injectable semaglutide medicines with different approved uses.",
@@ -61,6 +63,7 @@ export const products: readonly Product[] = [
     slug: "semaglutide-tablets",
     name: "Semaglutide tablets",
     form: "Tablet taken by mouth",
+    comparisonDescription: "Semaglutide tablets contain the same active ingredient as semaglutide injections.",
     image: "/images/products/semaglutide-tablets.webp",
     imageAlt: "Short amber tablet bottle with an ivory label and a brushed champagne cap",
     description: "Learn about an oral form of semaglutide and its approved uses.",
@@ -81,6 +84,7 @@ export const products: readonly Product[] = [
     slug: "tirzepatide",
     name: "Tirzepatide",
     form: "Injection under the skin",
+    comparisonDescription: "Tirzepatide has a different active ingredient from semaglutide.",
     image: "/images/products/tirzepatide.webp",
     imageAlt: "Slim amber vial with a narrow neck and a crimped metal cap",
     description: "Explore an injection with a different active ingredient from semaglutide.",
