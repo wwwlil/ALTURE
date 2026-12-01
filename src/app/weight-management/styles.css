@@ -24,7 +24,31 @@
 .wm .wm-secondary:hover { background: var(--wm-beige); }
 .wm-hero, .wm-section { width: min(100% - 2rem, 76rem); margin-inline: auto; padding: clamp(2.5rem, 6vw, 6rem) clamp(0rem, 2vw, 2rem); }
 .wm-hero, .wm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 4vw, 3.5rem); }
-.wm-hero { align-items: center; }
+.wm-hero {
+  width: min(100% - 2rem, 88rem);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 3rem);
+  margin-top: 1rem;
+  padding: clamp(1.25rem, 4vw, 4rem) clamp(1rem, 4vw, 4rem) clamp(3.5rem, 6vw, 6rem);
+  border-radius: 2rem 2rem 0 0;
+  background: var(--wm-beige);
+}
+.wm-hero .wm-image { aspect-ratio: 6 / 5; }
+.wm-hero h1 { font-size: clamp(3rem, 6.8vw, 6.5rem); }
+.wm-collection {
+  position: relative;
+  width: min(100% - 2rem, 88rem);
+  margin-top: -2rem;
+  padding-inline: clamp(1rem, 4vw, 4rem);
+  border-radius: 2rem 2rem 0 0;
+  background: white;
+}
+.wm-treatment-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.85rem, 2vw, 1.5rem); }
+.wm-treatment-grid .wm-card { display: flex; flex-direction: column; }
+.wm-treatment-grid .wm-card-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; }
+.wm-treatment-grid .wm-button { margin-top: auto; }
+.wm .wm-form { font-size: .85rem; font-weight: 650; }
 .wm h1, .wm h2, .wm h3 { font-family: Georgia, serif; font-weight: 400; line-height: 1.04; letter-spacing: -.035em; margin: 0 0 1rem; }
 .wm h1 { font-size: clamp(2.7rem, 7vw, 6.5rem); }
 .wm h2 { font-size: clamp(2rem, 4.5vw, 3.8rem); }
@@ -56,4 +80,8 @@
 }
 @media (max-width: 740px) {
   .wm-hero, .wm-grid, .wm-steps, .wm-facts { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 741px) and (max-width: 1050px) {
+  .wm-treatment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

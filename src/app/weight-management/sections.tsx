@@ -2,13 +2,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { careStatus, commonEffects, compounding, compoundingSource, seriousRisks, treatments, type TreatmentSlug } from './content';
 
-function ProductImage({ priority = false, alternate = false }: { priority?: boolean; alternate?: boolean }) {
+function ProductImage({ src, alt, priority = false }: { src: string; alt: string; priority?: boolean }) {
   return (
     <figure className="wm-product">
       <div className="wm-image">
         <Image
-          src={alternate ? '/images/alture-glass-study.jpg' : '/images/alture-vial-concept.jpg'}
-          alt={alternate ? 'Smoked glass vial and unbranded carton with laboratory glassware' : 'Unbranded vial beside an ivory carton'}
+          src={src}
+          alt={alt}
           fill
           priority={priority}
           sizes="(max-width: 740px) 100vw, 50vw"
@@ -30,7 +30,11 @@ export function Hero() {
           <Link className="wm-button wm-secondary" href="/how-it-works">How it works</Link>
         </div>
       </div>
-      <ProductImage priority />
+      <ProductImage
+        src="/images/alture-hero-vial.jpg"
+        alt="Oversized concept vial with sculptural glass in a warm studio"
+        priority
+      />
     </section>
   );
 }
@@ -39,20 +43,21 @@ export function TreatmentCards({ standalone = false }: { standalone?: boolean })
   const Heading = standalone ? 'h1' : 'h2';
   const CardHeading = standalone ? 'h2' : 'h3';
   return (
-    <section className="wm-section">
+    <section className={standalone ? "wm-section" : "wm-section wm-collection"} id="treatments">
       <Heading>Explore treatment options</Heading>
-      <p>Compare how two prescription medicines work and what to discuss with a clinician.</p>
-      <div className="wm-grid">
+      <p>Explore injectable and oral options, how they work, and what to discuss with a clinician.</p>
+      <div className="wm-grid wm-treatment-grid">
         {(Object.keys(treatments) as TreatmentSlug[]).map(slug => {
           const treatment = treatments[slug];
           return (
             <article className="wm-card" key={slug}>
-              <ProductImage alternate={slug === 'tirzepatide'} />
+              <ProductImage src={treatment.image} alt={treatment.imageAlt} />
               <div className="wm-card-copy">
                 <CardHeading>{treatment.name}</CardHeading>
+                <p className="wm-form">{treatment.form}</p>
                 <p>{treatment.description}</p>
                 <p>{treatment.approval}</p>
-                <p>{commonEffects} Both treatments carry a boxed warning about a potential risk of thyroid tumors.</p>
+                <p>{commonEffects} The FDA-approved product carries a boxed warning about a potential risk of thyroid tumors.</p>
                 <Link className="wm-button wm-secondary" href={`/treatments/${slug}`} aria-label={`Learn more about ${treatment.name}`}>Learn more</Link>
               </div>
             </article>
@@ -72,13 +77,14 @@ export function TreatmentDetail({ slug }: { slug: TreatmentSlug }) {
       <div className="wm-grid wm-detail">
         <div>
           <h1>{treatment.name}</h1>
+          <p className="wm-form">{treatment.form}</p>
           <p>{treatment.description}</p>
           <p>{treatment.approval} A licensed provider evaluates whether a specific treatment is appropriate.</p>
           <h2>Safety considerations</h2>
           <p>{commonEffects} {seriousRisks}</p>
           <p>Discuss your medical history, current medications and pregnancy plans with a healthcare provider. Read the <a href={treatment.label}>FDA materials for {treatment.brand}</a> for product-specific warnings.</p>
         </div>
-        <ProductImage alternate={slug === 'tirzepatide'} />
+        <ProductImage src={treatment.image} alt={treatment.imageAlt} />
       </div>
       <h2>FDA approval and compounding</h2>
       <p>{compounding} <a href={compoundingSource}>Read the FDA guidance</a>.</p>
@@ -132,6 +138,7 @@ export function Transparency({ standalone = false }: { standalone?: boolean }) {
 }
 
 const questions = [
+  ['Is semaglutide available as a tablet?', 'The FDA has approved Wegovy tablets for long-term weight management in eligible adults. ALTURE currently provides education. Medication availability through ALTURE has yet to be established.'],
   ['What are semaglutide and tirzepatide?', 'They are medicines that act on receptors involved in appetite regulation. Semaglutide targets GLP-1. Tirzepatide targets both GIP and GLP-1.'],
   ['How does medical weight management work?', 'A provider reviews your health history and goals and may discuss changes to daily habits, follow-up and medication when clinically appropriate.'],
   ['Who determines treatment eligibility?', 'An independent licensed healthcare provider evaluates eligibility and makes any prescribing decision.'],

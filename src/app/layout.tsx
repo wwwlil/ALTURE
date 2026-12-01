@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: "ALTURE | Weight Loss, Elevated.",
   robots: { index: false, follow: false },
   icons: { icon: "/alture-icon.svg" },
-  openGraph: { title: "ALTURE | Weight Loss, Elevated.", description: "A more transparent approach to medical weight management.", images: [{url:"/images/alture-vial-concept.jpg"}] },
+  openGraph: { title: "ALTURE | Weight Loss, Elevated.", description: "A more transparent approach to medical weight management.", images: [{url:"/images/alture-hero-vial.jpg"}] },
   description:
     "Explore medical weight-management options and learn what to expect from independent clinical care.",
 };
