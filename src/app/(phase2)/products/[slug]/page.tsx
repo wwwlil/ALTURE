@@ -2,18 +2,23 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { packagingCaption, products } from "@/lib/products";
+import { compoundingNotice, packagingCaption, products } from "@/lib/products";
 
 type Props = PageProps<"/products/[slug]">;
+
+async function getProduct(params: Props["params"]) {
+  const { slug } = await params;
+  const product = products.find((item) => item.slug === slug);
+  if (!product) notFound();
+  return product;
+}
 
 export function generateStaticParams() {
   return products.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  const product = products.find((item) => item.slug === slug);
-  if (!product) notFound();
+  const product = await getProduct(params);
 
   return {
     title: `${product.name} | ALTURE`,
@@ -22,18 +27,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ProductPage({ params }: Props) {
-  const { slug } = await params;
-  const product = products.find((item) => item.slug === slug);
-  if (!product) notFound();
+  const product = await getProduct(params);
+  const { compoundedOption } = product;
 
   return (
     <article className="product-detail">
-      <Link className="textlink" href="/#options">Back to all options</Link>
-      <div className="product-detail-grid">
+      <Link className="product-detail-back" href="/#options">
+        <span aria-hidden="true">←</span> Back to compare all three options
+      </Link>
+
+      <header className="product-detail-grid">
         <div>
+          <p className="product-detail-form">{product.form}</p>
           <h1>{product.name}</h1>
-          <p>{product.description}</p>
-          <p>Clinical services are currently in development.</p>
+          <p className="product-detail-intro">{product.description}</p>
+          <p className="product-detail-status">
+            <strong>ALTURE enrollment is closed.</strong> The medications below are listed for education.
+          </p>
         </div>
         <figure>
           <Image
@@ -46,6 +56,47 @@ export default async function ProductPage({ params }: Props) {
           />
           <figcaption className="product-packaging-caption">{packagingCaption}</figcaption>
         </figure>
+      </header>
+
+      <div className="product-detail-answers">
+        <section aria-labelledby="medication-options">
+          <h2 id="medication-options">What are the options?</h2>
+          <ul className="product-medication-list" role="list">
+            {product.approvedOptions.map((option) => (
+              <li className="product-medication-option" key={option.name}>
+                <h3>{option.name}</h3>
+                <p>{option.description}</p>
+                <a href={option.safety.href}>{option.safety.label}</a>
+              </li>
+            ))}
+            <li className="product-medication-option product-medication-compounded">
+              <h3>{compoundedOption.name}</h3>
+              <p>{compoundedOption.description}</p>
+              <p>{compoundingNotice}</p>
+              <a href={compoundedOption.safety.href}>{compoundedOption.safety.label}</a>
+            </li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="medication-decision">
+          <h2 id="medication-decision">Who decides whether it’s appropriate for me?</h2>
+          <p>
+            A licensed prescriber reviews your health history, current medications, and treatment
+            goals with you and decides whether to prescribe a medication.
+          </p>
+        </section>
+
+        <section aria-labelledby="medication-safety">
+          <h2 id="medication-safety">Where can I read the safety information?</h2>
+          <p>
+            The Medication Guide linked with each FDA-approved option explains its warnings and
+            possible side effects. The FDA link beside the compounded entry explains the risks
+            of compounded GLP-1 drugs. Ask the prescriber or dispensing pharmacist which safety
+            information applies to the exact product you receive.
+          </p>
+        </section>
+
+        <Link className="p2button" href="/how-it-works">See how care works</Link>
       </div>
     </article>
   );
