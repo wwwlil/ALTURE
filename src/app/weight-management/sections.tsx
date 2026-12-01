@@ -24,7 +24,7 @@ export function Hero() {
     <section className="wm-hero">
       <div>
         <h1>Weight loss, <em>elevated.</em></h1>
-        <p>A more transparent approach to medical weight management. Explore treatment options and understand what to expect from independent clinical care.</p>
+        <p>Explore prescription weight-management options and see how an order would move from intake to independent clinician review and payment.</p>
         <div className="wm-actions">
           <Link className="wm-button" href="/treatments">Explore treatments</Link>
           <Link className="wm-button wm-secondary" href="/how-it-works">How it works</Link>
@@ -102,10 +102,11 @@ export function Journey({ standalone = false }: { standalone?: boolean }) {
       <p>{careStatus}</p>
       <ol className="wm-steps">
         <li>Explore treatment options.</li>
-        <li>Complete a health assessment when available.</li>
+        <li>Complete a health intake form when ordering becomes available.</li>
         <li>Consult with an independent licensed healthcare provider.</li>
-        <li>Receive an individualized treatment plan if clinically appropriate.</li>
+        <li>If approved, review your medication and final price before authorizing payment with ALTURE.</li>
       </ol>
+      <Link className="wm-button" href="/order-preview">Preview the order process</Link>
     </section>
   );
 }
@@ -133,7 +134,7 @@ const questions = [
   ['Who determines treatment eligibility?', 'An independent licensed healthcare provider evaluates eligibility and makes any prescribing decision.'],
   ['Can I book a provider consultation?', 'Consultations and health assessments are currently unavailable through ALTURE.'],
   ['Where would medication come from?', 'Medication sources and pharmacy relationships have yet to be verified. Sourcing details will be published once confirmed.'],
-  ['How much does treatment cost, and when will it be available?', 'Pricing and availability have yet to be established. This preview offers education only.'],
+  ['How much does treatment cost, and when will it be available?', 'Pricing and availability have yet to be established. You can try the order preview with fictional selections.'],
 ];
 
 export function Faq({ standalone = false }: { standalone?: boolean }) {

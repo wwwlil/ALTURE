@@ -92,3 +92,16 @@
   font-size: .9375rem;
 }
 .wm .wm-safety h2 { font-size: 1.25rem; letter-spacing: 0; }
+
+.wm-order { max-width: 44rem; padding: clamp(1rem, 4vw, 2rem); }
+.wm-order label { display: block; font-weight: 600; }
+.wm-order select {
+  display: block;
+  max-width: 100%;
+  margin-block: .5rem 1rem;
+  padding: .65rem;
+  border: 1px solid var(--wm-stone);
+  border-radius: .5rem;
+  background: white;
+  color: var(--wm-ink);
+}

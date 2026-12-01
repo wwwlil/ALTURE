@@ -37,4 +37,4 @@ export const commonEffects = 'Common side effects include nausea, vomiting, diar
 export const seriousRisks = 'Serious risks include pancreatitis and gallbladder problems. The FDA labels carry a boxed warning about a potential risk of thyroid tumors. These medicines are contraindicated in people with a personal or family history of medullary thyroid carcinoma or with multiple endocrine neoplasia type 2.';
 export const compounding = 'FDA approval applies to specific drug products. Compounded formulations do not have FDA approval. The FDA does not review them for safety, effectiveness or quality before marketing.';
 export const compoundingSource = 'https://www.fda.gov/drugs/drug-alerts-and-statements/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss';
-export const careStatus = 'This is an educational preview. The clinical workflow, health assessments and consultations are currently unavailable.';
+export const careStatus = 'Try the order process with sample data. Live intake, consultations and payment are currently unavailable.';
