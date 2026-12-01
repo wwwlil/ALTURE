@@ -1,3 +1,10 @@
-import type {Metadata} from "next";
-export const metadata:Metadata={title:'Frequently asked questions | ALTURE',description:'Answers about ALTURE and its educational website.'};
-export default function Layout({children}:{children:React.ReactNode}){return <>{children}</>}
+import { publicPageMetadata } from "../shared";
+
+export const metadata = publicPageMetadata(
+  "Prescription Weight Loss FAQ",
+  "Find answers about semaglutide, tirzepatide, clinician evaluation, enrollment, lab work, and medication safety.",
+);
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
+}

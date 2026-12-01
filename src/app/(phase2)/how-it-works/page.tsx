@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { integrationStatus } from "@/lib/myorbithealth";
-import { Cards, Hero, productShowcaseHref } from "../shared";
+import { Cards, Hero, careAccessHref, productShowcaseHref } from "../shared";
 
 export default function Page() {
   const integration = integrationStatus();
@@ -8,24 +8,23 @@ export default function Page() {
   return (
     <>
       <Hero
-        tag="Care guide"
-        title="Personal"
-        accent="by design."
-        copy="Learn how care would work, from exploring your options to talking with a licensed clinician."
+        title="How care works"
+        copy="Start by comparing prescription weight loss options. A licensed clinician reviews your health history and decides whether treatment is appropriate."
         image="texture"
+        action={{ label: "Check enrollment status", href: careAccessHref }}
       />
       <div className="p2section p6legal">
         <Cards items={[
-          { title: "01 / Explore", copy: "Read about products, the care process, and what to ask a clinician." },
-          { title: "02 / Complete intake", copy: "When enrollment is open, the intake link takes you to the clinical platform." },
-          { title: "03 / Meet a clinician", copy: "A licensed clinician reviews your information and decides whether a prescription is appropriate." },
+          { title: "Compare options", copy: "Read about semaglutide, tirzepatide, and how each is taken." },
+          { title: "Complete intake", copy: "When enrollment opens, the clinical platform will ask about your health history." },
+          { title: "Talk with a clinician", copy: "A licensed clinician reviews your information. They decide whether to prescribe." },
         ]} />
 
         <section id="prescribing-and-pharmacy">
           <h2>Who prescribes and who fills my prescription?</h2>
           <dl>
             <dt><strong>ALTURE</strong></dt>
-            <dd>Provides public information about the program and products.</dd>
+            <dd>Explains the program and prescription weight loss options.</dd>
             <dt><strong>MyOrbit Health</strong></dt>
             <dd>Provides the technology that connects the care team and pharmacy and sends prescriptions electronically.</dd>
             <dt><strong>Licensed clinician</strong></dt>
@@ -50,8 +49,8 @@ export default function Page() {
             </>
           ) : (
             <>
-              <p className="p2notice">ALTURE enrollment is closed. You can browse products, learn how care works, and read our policies without an account.</p>
-              <Link className="p2button" href={productShowcaseHref}>Browse products</Link>
+              <p className="p2notice">ALTURE enrollment is closed. You can still explore all three options and learn how a clinician makes prescribing decisions.</p>
+              <Link className="p2button" href={productShowcaseHref}>Explore options</Link>
             </>
           )}
         </section>

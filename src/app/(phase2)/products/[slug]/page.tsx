@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { compoundingNotice, packagingCaption, products } from "@/lib/products";
+import { careGuideHref, productShowcaseHref, publicPageMetadata } from "../../shared";
 
 type Props = PageProps<"/products/[slug]">;
 
@@ -20,10 +21,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await getProduct(params);
 
-  return {
-    title: `${product.name} | ALTURE`,
-    description: product.description,
-  };
+  return publicPageMetadata(product.name, product.description, product.image);
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -32,8 +30,8 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <article className="product-detail">
-      <Link className="product-detail-back" href="/#options">
-        <span aria-hidden="true">←</span> Back to compare all three options
+      <Link className="product-detail-back" href={productShowcaseHref}>
+        <span aria-hidden="true">←</span> Back to all weight management options
       </Link>
 
       <header className="product-detail-grid">
@@ -42,7 +40,7 @@ export default async function ProductPage({ params }: Props) {
           <h1>{product.name}</h1>
           <p className="product-detail-intro">{product.description}</p>
           <p className="product-detail-status">
-            The medications below are listed for education. See the care guide for current enrollment information.
+            Read about the uses and safety information for each option below. Check the care guide for enrollment status.
           </p>
         </div>
         <figure>
@@ -96,7 +94,7 @@ export default async function ProductPage({ params }: Props) {
           </p>
         </section>
 
-        <Link className="p2button" href="/how-it-works">See how care works</Link>
+        <Link className="p2button" href={careGuideHref}>See how care works</Link>
       </div>
     </article>
   );

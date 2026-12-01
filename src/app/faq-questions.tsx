@@ -1,6 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
-import { careAccessHref, careRolesHref, productShowcaseHref } from "./(phase2)/shared";
+import { careAccessHref, careGuideHref, careRolesHref, productShowcaseHref } from "./(phase2)/shared";
 
 type Question = {
   id: string;
@@ -14,15 +14,15 @@ const questions: readonly Question[] = [
   {
     id: "care-team",
     question: "What does ALTURE do, and who provides my care?",
-    answer: "ALTURE provides program and product information. A licensed clinician evaluates you and decides whether care or a prescription is appropriate.",
+    answer: "ALTURE explains prescription weight loss options. A licensed clinician evaluates you and decides whether to prescribe.",
     link: { label: "See who provides care", href: careRolesHref },
     featured: true,
   },
   {
     id: "product-differences",
     question: "How do semaglutide injections, semaglutide tablets, and tirzepatide differ?",
-    answer: "Semaglutide injections and tablets contain the same active ingredient but are taken differently. Tirzepatide is a different active ingredient given by injection. Approved uses depend on the specific product.",
-    link: { label: "Compare the three products", href: productShowcaseHref },
+    answer: "Semaglutide comes as an injection under the skin or a tablet taken by mouth. Tirzepatide has a different active ingredient from semaglutide and is given by injection. Approved uses depend on the specific medication.",
+    link: { label: "Compare weight management options", href: productShowcaseHref },
     featured: true,
   },
   {
@@ -41,7 +41,7 @@ const questions: readonly Question[] = [
     id: "prescription-decision",
     question: "Does completing a consultation guarantee a prescription?",
     answer: "No. A licensed clinician evaluates you and decides whether a prescription is appropriate.",
-    link: { label: "See how clinical evaluation works", href: "/how-it-works" },
+    link: { label: "See how clinical evaluation works", href: careGuideHref },
     featured: true,
   },
   {
@@ -55,7 +55,7 @@ const questions: readonly Question[] = [
     id: "lab-work",
     question: "Will I need lab work?",
     answer: "Your clinician decides whether lab work is needed. If they order a test, they’ll explain how to complete it and review the results with you.",
-    link: { label: "Read about the care process", href: "/how-it-works" },
+    link: { label: "Read about the care process", href: careGuideHref },
   },
   {
     id: "medication-instructions",

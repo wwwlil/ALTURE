@@ -1,3 +1,11 @@
-import type {Metadata} from "next";
-export const metadata:Metadata={title:'How it works | ALTURE',description:'Learn about the planned clinician-led care journey.'};
-export default function Layout({children}:{children:React.ReactNode}){return <>{children}</>}
+import { publicPageMetadata } from "../shared";
+
+export const metadata = publicPageMetadata(
+  "How Prescription Weight Loss Care Works",
+  "Learn how to check enrollment, what a licensed clinician reviews, and who fills an appropriate prescription.",
+  "/images/texture.jpg",
+);
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
+}

@@ -1,3 +1,11 @@
-import type {Metadata} from "next";
-export const metadata:Metadata={title:'About ALTURE | ALTURE',description:'Our philosophy of movement, longevity and freedom.'};
-export default function Layout({children}:{children:React.ReactNode}){return <>{children}</>}
+import { publicPageMetadata } from "../shared";
+
+export const metadata = publicPageMetadata(
+  "About",
+  "Learn why ALTURE makes prescription weight loss information easier to understand and what movement and freedom mean to us.",
+  "/images/longevity.jpg",
+);
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
+}
